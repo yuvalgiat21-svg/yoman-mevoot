@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>יומן מתכלל | מבואות ים | יא׳–יב׳ | מאי–יוני 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;900&family=Fraunces:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f4f0; --surface: #ffffff; --surface2: #f0efe9;
+  --border: #dddbd3; --text: #1a1814; --text-2: #5a5750; --text-3: #9a9790;
+  --atid-red: #8e183c; --atid-org: #f05330;
+  --ya: #1a4f7a; --ya-mid: #2d6da3; --ya-light: #e8f0f8; --ya-border: #b0cce6;
+  --yb: #0f6b5a; --yb-mid: #198a72; --yb-light: #e6f4f0; --yb-border: #a0d4c8;
+  --c-bagrut: #c0392b; --c-matok: #8b6914; --c-event: #6d3a9c;
+  --c-pen: #1d6a2e; --c-holiday: #b94d00; --c-shared: #444;
+  --r: 8px; --header-h: 68px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:'Heebo',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+.topbar { position:sticky; top:0; z-index:100; background:var(--text); height:var(--header-h);
+  display:flex; align-items:center; justify-content:space-between; padding:0 20px;
+  box-shadow:0 2px 16px rgba(0,0,0,.3); }
+.topbar-logo { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+.topbar-divider { width:1px; height:32px; background:rgba(255,255,255,.2); flex-shrink:0; }
+.topbar-title { font-family:'Fraunces', serif; font-size:16px; font-weight:900;
+  letter-spacing:-.01em; color:#fff; display:flex; flex-direction:column; gap:1px; }
+.topbar-title small { font-family:'Heebo',sans-serif; font-size:11px; font-weight:400; opacity:.55; }
+.topbar-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+.ctrl-group { display:flex; gap:4px; background:rgba(255,255,255,.08); border-radius:22px; padding:3px; }
+.vbtn { padding:5px 13px; border-radius:18px; border:none; background:transparent;
+  color:rgba(255,255,255,.6); font-family:'Heebo',sans-serif; font-size:12px; font-weight:600;
+  cursor:pointer; transition:all .18s; white-space:nowrap; }
+.vbtn.active { background:rgba(255,255,255,.22); color:#fff; }
+.vbtn:hover:not(.active) { color:rgba(255,255,255,.85); }
+.vbtn.ya-btn.active { background:var(--ya); color:#fff; }
+.vbtn.yb-btn.active { background:var(--yb); color:#fff; }
+.vbtn.all-btn.active { background:rgba(255,255,255,.22); color:#fff; }
+.month-nav { display:flex; align-items:center; justify-content:center;
+  background:var(--surface); border-bottom:1px solid var(--border); }
+.mnav-btn { padding:11px 18px; background:none; border:none; cursor:pointer;
+  font-size:20px; color:var(--text-2); transition:color .15s; }
+.mnav-btn:hover { color:var(--text); }
+.mnav-label { font-family:'Fraunces',serif; font-size:19px; font-weight:700;
+  min-width:150px; text-align:center; padding:11px 0; }
+.legend-strip { display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center;
+  padding:9px 14px; background:var(--surface); border-bottom:1px solid var(--border); }
+.leg { display:flex; align-items:center; gap:5px; font-size:11px; font-weight:600; color:var(--text-2); }
+.leg-dot { width:9px;height:9px;border-radius:2px;flex-shrink:0; }
+.leg-sep { width:1px;height:13px;background:var(--border);margin:0 3px; }
+.view { display:none; }
+.view.active { display:block; }
+.cal-wrap { padding:14px; max-width:1400px; margin:0 auto; }
+.grid-headers-both { display:grid; grid-template-columns:52px 1fr 1fr; gap:6px; margin-bottom:3px; }
+.grid-headers-single { display:grid; grid-template-columns:52px 1fr; gap:6px; margin-bottom:3px; }
+.lane-group-head { border-radius:var(--r) var(--r) 0 0; padding:9px 12px;
+  font-size:13px; font-weight:700; text-align:center; color:#fff; }
+.lane-group-head.ya { background:var(--ya); }
+.lane-group-head.yb { background:var(--yb); }
+.sub-row-both { display:grid; grid-template-columns:52px repeat(3,1fr) repeat(3,1fr); gap:4px; margin-bottom:2px; }
+.sub-row-single { display:grid; grid-template-columns:52px repeat(3,1fr); gap:4px; margin-bottom:2px; }
+.sub-head { font-size:10px; font-weight:700; text-align:center; padding:4px;
+  border-radius:4px 4px 0 0; letter-spacing:.03em; text-transform:uppercase; }
+.sub-head.bagrut { background:rgba(192,57,43,.1); color:var(--c-bagrut); }
+.sub-head.matok { background:rgba(139,105,20,.1); color:var(--c-matok); }
+.sub-head.event { background:rgba(109,58,156,.1); color:var(--c-event); }
+.day-row-both { display:grid; grid-template-columns:52px repeat(3,1fr) repeat(3,1fr); gap:4px; margin-bottom:4px; min-height:64px; }
+.day-row-single { display:grid; grid-template-columns:52px repeat(3,1fr); gap:4px; margin-bottom:4px; min-height:64px; }
+.day-num-cell { display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  padding-top:7px; gap:2px; }
+.day-num { font-size:16px; font-weight:700; color:var(--text); }
+.day-dow { font-size:9px; color:var(--text-3); font-weight:500; }
+.day-num-cell.today .day-num { background:var(--ya); color:#fff; border-radius:50%;
+  width:26px; height:26px; display:flex; align-items:center; justify-content:center; font-size:13px; }
+.day-num-cell.shabbat .day-num { color:var(--text-3); }
+.lane-cell { background:var(--surface); border:1px solid var(--border);
+  border-radius:6px; padding:4px 5px; min-height:64px; display:flex; flex-direction:column; gap:3px; }
+.lane-cell.ya-col { border-top:2px solid var(--ya-border); }
+.lane-cell.yb-col { border-top:2px solid var(--yb-border); }
+.lane-cell.empty { background:var(--surface2); }
+.lane-cell.hday { background:#fff9f6; }
+.pill { font-size:10px; font-weight:600; padding:2px 5px; border-radius:4px;
+  line-height:1.35; cursor:pointer; transition:opacity .15s;
+  display:flex; align-items:flex-start; gap:3px; border:1px solid transparent; }
+.pill:hover { opacity:.72; }
+.pill-dot { width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:3.5px; }
+.pill.bagrut { background:rgba(192,57,43,.1); color:var(--c-bagrut); border-color:rgba(192,57,43,.2); }
+.pill.matok { background:rgba(139,105,20,.1); color:var(--c-matok); border-color:rgba(139,105,20,.2); }
+.pill.event { background:rgba(109,58,156,.1); color:var(--c-event); border-color:rgba(109,58,156,.2); }
+.pill.pen { background:rgba(29,106,46,.1); color:var(--c-pen); border-color:rgba(29,106,46,.2); }
+.pill.holiday{ background:rgba(185,77,0,.1); color:var(--c-holiday); border-color:rgba(185,77,0,.2); }
+.pill.shared { background:rgba(68,68,68,.07); color:var(--c-shared); border-color:rgba(68,68,68,.15); }
+.list-wrap { max-width:860px; margin:0 auto; padding:20px 16px 60px; }
+.list-month-hdr { font-family:'Fraunces',serif; font-size:23px; font-weight:900;
+  margin-bottom:14px; padding-bottom:8px; border-bottom:2px solid var(--text); }
+.list-day { margin-bottom:14px; }
+.list-day-hdr { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+.list-day-num { font-size:13px; font-weight:700; min-width:72px; }
+.list-day-dow { font-size:11px; color:var(--text-3); }
+.list-day-line { flex:1; height:1px; background:var(--border); }
+.list-stacked { display:flex; flex-direction:column; gap:6px; }
+.list-lane-block { border-radius:var(--r); overflow:hidden; border:1px solid var(--border); }
+.list-lane-hdr { font-size:11px; font-weight:700; letter-spacing:.04em;
+  text-transform:uppercase; padding:5px 12px; }
+.list-lane-hdr.ya { background:var(--ya); color:#fff; }
+.list-lane-hdr.yb { background:var(--yb); color:#fff; }
+.list-lane-hdr.both { background:var(--surface2); color:var(--text-2); }
+.list-lane-items { padding:6px 10px; display:flex; flex-direction:column; gap:5px; background:var(--surface); }
+.list-pill { font-size:12px; padding:5px 10px; border-radius:6px;
+  border:1px solid var(--border); border-right-width:3px; background:var(--surface); }
+.list-pill.bagrut { border-right-color:var(--c-bagrut); }
+.list-pill.matok { border-right-color:var(--c-matok); }
+.list-pill.event { border-right-color:var(--c-event); }
+.list-pill.pen { border-right-color:var(--c-pen); }
+.list-pill.holiday{ border-right-color:var(--c-holiday); background:#fff9f6; }
+.list-pill.shared { border-right-color:var(--c-shared); }
+.list-pill .cat { font-size:10px; font-weight:700; color:var(--text-3); margin-right:5px; }
+.list-pill .note { font-size:11px; opacity:.6; display:block; }
+.tt-overlay { display:none; position:fixed; inset:0; z-index:300;
+  background:rgba(0,0,0,.45); align-items:center; justify-content:center; }
+.tt-overlay.open { display:flex; }
+.tt-box { background:#fff; border-radius:14px; padding:26px 24px; max-width:380px;
+  width:92%; box-shadow:0 20px 60px rgba(0,0,0,.3); animation:pop .18s ease; }
+@keyframes pop { from{transform:scale(.9);opacity:0} to{transform:scale(1);opacity:1} }
+.tt-box h3 { font-size:16px; font-weight:700; margin-bottom:8px; }
+.tt-box p { font-size:13px; color:var(--text-2); line-height:1.5; }
+.tt-close { float:left; background:none; border:none; font-size:22px; cursor:pointer;
+  color:var(--text-3); line-height:1; }
+@media(max-width:680px){
+  .sub-row-both,.day-row-both { grid-template-columns:38px repeat(3,.33fr) repeat(3,.33fr); }
+  .sub-row-single,.day-row-single { grid-template-columns:38px repeat(3,1fr); }
+  .day-num{font-size:13px;} .pill{font-size:9px;}
+  .topbar-title small { display:none; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-logo">
+    <div class="topbar-title">
+      יומן מתכלל – יא׳ ויב׳
+      <small>מאי–יוני 2026</small>
+    </div>
+  </div>
+  <div class="topbar-controls">
+    <div class="ctrl-group">
+      <button class="vbtn all-btn active" onclick="setLayer('both',this)">⊕ שתי שכבות</button>
+      <button class="vbtn ya-btn" onclick="setLayer('ya',this)">יא׳ בלבד</button>
+      <button class="vbtn yb-btn" onclick="setLayer('yb',this)">יב׳ בלבד</button>
+    </div>
+    <div class="ctrl-group">
+      <button class="vbtn active" onclick="setView('grid',this)">📆 יומן</button>
+      <button class="vbtn" onclick="setView('list',this)">📋 רשימה</button>
+    </div>
+  </div>
+</div>
+<div class="month-nav">
+  <button class="mnav-btn" onclick="prevMonth()">›</button>
+  <div class="mnav-label" id="monthLabel">מאי 2026</div>
+  <button class="mnav-btn" onclick="nextMonth()">‹</button>
+</div>
+<div class="legend-strip">
+  <div class="leg"><div class="leg-dot" style="background:var(--ya)"></div>שכבת יא׳</div>
+  <div class="leg-sep"></div>
+  <div class="leg"><div class="leg-dot" style="background:var(--yb)"></div>שכבת יב׳</div>
+  <div class="leg-sep"></div>
+  <div class="leg"><div class="leg-dot" style="background:var(--c-bagrut)"></div>בגרות</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--c-matok)"></div>מתכונת</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--c-event)"></div>אירוע שכבתי / פנימייה</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--c-holiday)"></div>חג</div>
+</div>
+<div class="view active" id="view-grid"><div class="cal-wrap" id="gridWrap"></div></div>
+<div class="view" id="view-list"><div class="list-wrap" id="listWrap"></div></div>
+<div class="tt-overlay" id="ttOverlay" onclick="closeTT()">
+  <div class="tt-box" onclick="event.stopPropagation()">
+    <button class="tt-close" onclick="closeTT()">×</button>
+    <h3 id="ttTitle"></h3>
+    <p id="ttBody"></p>
+  </div>
+</div>
+<script>
+const ALL = [
+  {d:'2026-05-05',who:'both',cat:'holiday',t:'חופשת ל"ג בעומר',n:''},
+  {d:'2026-05-21',who:'both',cat:'holiday',t:'שבועות',n:'21–22.5'},
+  {d:'2026-05-22',who:'both',cat:'holiday',t:'שבועות',n:''},
+  {d:'2026-05-02',who:'pen',cat:'event',t:'שבת גוף הימאות',n:''},
+  {d:'2026-05-07',who:'pen',cat:'event',t:'אירוח משפחות ז׳-ח׳+י׳',n:''},
+  {d:'2026-05-19',who:'pen',cat:'event',t:'טקס שפיגל',n:''},
+  {d:'2026-05-19',who:'pen',cat:'event',t:'סיום חוגים',n:''},
+  {d:'2026-05-27',who:'pen',cat:'event',t:'מבצע משוט ט-1',n:'27–28.5'},
+  {d:'2026-06-02',who:'pen',cat:'event',t:'ערב הוקרה למצטיינים',n:''},
+  {d:'2026-06-03',who:'pen',cat:'event',t:'מבצע משוט ט-2',n:'3–4.6'},
+  {d:'2026-06-05',who:'pen',cat:'event',t:'שבת פנימייה אחרונה',n:'5–6.6'},
+  {d:'2026-06-16',who:'pen',cat:'event',t:'טקס מצטיינים סוף שנה',n:''},
+  {d:'2026-06-18',who:'both',cat:'event',t:'סיום שנת הלימודים',n:'יא׳ ויב׳'},
+  {d:'2026-06-21',who:'pen',cat:'event',t:'קורס מפקדים ז׳–יב׳ (ימאות)',n:'21–29.6'},
+  {d:'2026-05-03',who:'ya',cat:'bagrut',t:'בגרות פנימית – ספרות אנגלית',n:'שיעורים 5-7'},
+  {d:'2026-05-07',who:'ya',cat:'bagrut',t:'בגרות – לשון',n:'יא1 יא2 יא3 יא6 יא7 יא8 יא9'},
+  {d:'2026-05-12',who:'ya',cat:'bagrut',t:'בגרות – מתמטיקה',n:'471/371'},
+  {d:'2026-05-13',who:'ya',cat:'bagrut',t:'בגרות – מתמטיקה (המשך)',n:'571'},
+  {d:'2026-05-18',who:'ya',cat:'bagrut',t:'בגרות – אנגלית',n:''},
+  {d:'2026-05-19',who:'ya',cat:'bagrut',t:'בגרות – אנגלית (המשך)',n:''},
+  {d:'2026-05-20',who:'ya',cat:'bagrut',t:'בגרות – ביולוגיה מעבדה',n:''},
+  {d:'2026-05-24',who:'ya',cat:'bagrut',t:'בגרות – חקי',n:''},
+  {d:'2026-05-24',who:'ya',cat:'bagrut',t:'בגרות – אזרחות (שיעור 1-3)',n:'ללא מדמח, ניהול, יא4, יא5, סל חנג'},
+  {d:'2026-05-28',who:'ya',cat:'bagrut',t:'בגרות – תנך (יא4 יא5)',n:''},
+  {d:'2026-05-28',who:'ya',cat:'bagrut',t:'בגרות – ניהול עסקי (חנג+מדמח)',n:''},
+  {d:'2026-05-31',who:'ya',cat:'bagrut',t:'בגרות – אזרחות (יא4)',n:'שיעור 1-3'},
+  {d:'2026-06-01',who:'ya',cat:'bagrut',t:'בגרות – היסטוריה (יא5)',n:''},
+  {d:'2026-06-02',who:'ya',cat:'bagrut',t:'בגרות – חקלאות חקי',n:''},
+  {d:'2026-06-03',who:'ya',cat:'bagrut',t:'בגרות פנימית – גיאוגרפיה',n:'אורון ואסף'},
+  {d:'2026-06-04',who:'ya',cat:'bagrut',t:'בגרות – מדמח שאלון 271',n:''},
+  {d:'2026-06-04',who:'ya',cat:'bagrut',t:'בגרות – ניהול',n:''},
+  {d:'2026-06-04',who:'ya',cat:'bagrut',t:'בגרות – סל חנג',n:''},
+  {d:'2026-06-11',who:'ya',cat:'bagrut',t:'בגרות – אזרחות מסכם',n:'מדמח, ניהול, יא׳+יב׳'},
+  {d:'2026-06-15',who:'ya',cat:'bagrut',t:'בגרות – פיזיקה',n:'יא׳ ויב׳'},
+  {d:'2026-06-15',who:'ya',cat:'bagrut',t:'בגרות – כלבנות מעשי (חדרה)',n:'8:30-12:30'},
+  {d:'2026-06-22',who:'ya',cat:'bagrut',t:'בגרות – כימיה',n:''},
+  {d:'2026-06-22',who:'ya',cat:'bagrut',t:'בגרות – פסיכולוגיה (סל א)',n:''},
+  {d:'2026-06-25',who:'ya',cat:'bagrut',t:'בגרות – מדמח שאלון 371',n:''},
+  {d:'2026-06-30',who:'ya',cat:'bagrut',t:'מועד ב׳ – אנגלית',n:'יא׳ ויב׳'},
+  {d:'2026-05-04',who:'ya',cat:'matok',t:'מתכונת – אנגלית (שיעור 1-2)',n:''},
+  {d:'2026-05-04',who:'ya',cat:'matok',t:'מתכונת – מתמטיקה (מסוימים)',n:'מדמח, כימיה סל ב, ביולוגיה'},
+  {d:'2026-05-10',who:'ya',cat:'matok',t:'מתכונת – אנגלית (מסוימים)',n:''},
+  {d:'2026-05-14',who:'ya',cat:'matok',t:'מתכונת – ביולוגיה מעבדה',n:''},
+  {d:'2026-05-24',who:'ya',cat:'matok',t:'מתכונת – ניהול עסקי',n:'8:30-13:00, ללא סל חנג ומדמח'},
+  {d:'2026-05-25',who:'ya',cat:'matok',t:'מתכונת – מדמח שאלון 271',n:''},
+  {d:'2026-05-25',who:'ya',cat:'matok',t:'מתכונת – סל חנג',n:''},
+  {d:'2026-05-25',who:'ya',cat:'matok',t:'מתכונת – תנך (יא4)',n:''},
+  {d:'2026-05-25',who:'ya',cat:'matok',t:'מתכונת – היסטוריה (יא5)',n:''},
+  {d:'2026-05-28',who:'ya',cat:'matok',t:'מתכונת – חקלאות חקי',n:''},
+  {d:'2026-05-28',who:'ya',cat:'matok',t:'מתכונת – סל א (פסיכולוגיה, כימיה)',n:''},
+  {d:'2026-05-31',who:'ya',cat:'matok',t:'מתכונת – פסיכולוגיה',n:''},
+  {d:'2026-05-31',who:'ya',cat:'matok',t:'מתכונת – סל א (ימאות, מדעי הים)',n:''},
+  {d:'2026-06-03',who:'ya',cat:'matok',t:'מתכונת – כלבנות מסכם',n:''},
+  {d:'2026-06-03',who:'ya',cat:'matok',t:'מתכונת – כימיה (סל ב)',n:''},
+  {d:'2026-06-07',who:'ya',cat:'matok',t:'מתכונת – ביולוגיה חקי',n:''},
+  {d:'2026-06-07',who:'ya',cat:'matok',t:'מתכונת – כימיה סל א+ב',n:''},
+  {d:'2026-06-10',who:'ya',cat:'matok',t:'מתכונת – מתמטיקה (יחידים)',n:''},
+  {d:'2026-06-14',who:'ya',cat:'matok',t:'מתכונת – פסיכולוגיה',n:''},
+  {d:'2026-06-17',who:'ya',cat:'matok',t:'מתכונת – מדמח שאלון 371',n:''},
+  {d:'2026-04-22',who:'ya',cat:'event',t:'רובוטיקה – אליפות עולם ביוסטון',n:'22.4–5.5'},
+  {d:'2026-05-03',who:'ya',cat:'event',t:'מערכת מיוחדת',n:''},
+  {d:'2026-05-06',who:'ya',cat:'event',t:'יום למידה – לשון',n:''},
+  {d:'2026-05-07',who:'ya',cat:'event',t:'סיור פיזיקה',n:'7–8.5'},
+  {d:'2026-05-11',who:'ya',cat:'event',t:'יום למידה – מתמטיקה',n:''},
+  {d:'2026-05-14',who:'ya',cat:'event',t:'הכנה לפולין (שיעורים 3-5)',n:''},
+  {d:'2026-05-17',who:'ya',cat:'event',t:'יום למידה – אנגלית',n:''},
+  {d:'2026-05-18',who:'ya',cat:'event',t:'ביולוגיה – החזרת מתכונות',n:''},
+  {d:'2026-05-20',who:'ya',cat:'event',t:'פסיפס ישראלי',n:'23 תלמידים'},
+  {d:'2026-05-20',who:'ya',cat:'event',t:'יציאה למרחב החברתי',n:'כ-60 תלמידים'},
+  {d:'2026-05-24',who:'ya',cat:'event',t:'יום למידה – מדמח, היסטוריה, תנך',n:''},
+  {d:'2026-05-26',who:'ya',cat:'event',t:'פסיפס ישראלי – מפגש סיום',n:'גלית שאול, שיעורים 3-4'},
+  {d:'2026-05-26',who:'ya',cat:'event',t:'הכנה לשש/מכינות (שיעור 5)',n:''},
+  {d:'2026-05-27',who:'ya',cat:'event',t:'יום למידה – תנך (יא4 יא5)',n:''},
+  {d:'2026-05-31',who:'ya',cat:'event',t:'יום למידה – היסטוריה (יא5)',n:''},
+  {d:'2026-06-01',who:'ya',cat:'event',t:'חזרות – בימת שיתוף גיאוגרפיה',n:''},
+  {d:'2026-06-02',who:'ya',cat:'event',t:'בימת שיתוף – גיאוגרפיה (בוקר)',n:''},
+  {d:'2026-06-02',who:'ya',cat:'event',t:'יום מגמה חקי',n:'10:00-14:00'},
+  {d:'2026-06-08',who:'ya',cat:'event',t:'ביקור ביד ושם',n:'מ-10:00'},
+  {d:'2026-06-09',who:'ya',cat:'event',t:'סל תיאטרון – הצגה (ערב)',n:''},
+  {d:'2026-06-09',who:'ya',cat:'event',t:'בימת שיתוף – לשון (יא4,יא5,יא10)',n:'בוקר'},
+  {d:'2026-06-09',who:'ya',cat:'event',t:'בימת שיתוף – גיאוגרפיה (ערב)',n:''},
+  {d:'2026-06-14',who:'ya',cat:'event',t:'חקי הפלגה',n:'14–15.6'},
+  {d:'2026-06-16',who:'ya',cat:'event',t:'טיול סוף שנה יא׳',n:''},
+  {d:'2026-06-07',who:'ya',cat:'event',t:'מסיבת סיום שנה יא׳',n:''},
+  {d:'2026-05-03',who:'yb',cat:'bagrut',t:'בגרות – ביולוגיה באקדמיה',n:'16 תלמידים'},
+  {d:'2026-05-07',who:'yb',cat:'bagrut',t:'בגרות – יוחקר',n:''},
+  {d:'2026-05-12',who:'yb',cat:'bagrut',t:'בגרות – מתמטיקה',n:'572'},
+  {d:'2026-05-13',who:'yb',cat:'bagrut',t:'בגרות – מתמטיקה (המשך)',n:'472/372'},
+  {d:'2026-05-18',who:'yb',cat:'bagrut',t:'בגרות – דיפלומטיה',n:''},
+  {d:'2026-05-18',who:'yb',cat:'bagrut',t:'בגרות – אנגלית (משפרים)',n:''},
+  {d:'2026-05-19',who:'yb',cat:'bagrut',t:'בגרות – אנגלית (משפרים המשך)',n:''},
+  {d:'2026-06-01',who:'yb',cat:'bagrut',t:'בגרות פנימית – תנך',n:'יב1 יב3 יב7 יב8 יב9'},
+  {d:'2026-06-03',who:'yb',cat:'bagrut',t:'בגרות פנימית – עולם הערבים',n:''},
+  {d:'2026-06-04',who:'yb',cat:'bagrut',t:'בגרות – מדעי הים',n:''},
+  {d:'2026-06-08',who:'yb',cat:'bagrut',t:'בגרות – ביולוגיה',n:''},
+  {d:'2026-06-08',who:'yb',cat:'bagrut',t:'בגרות – ביולוגיה חקי (מחשבים)',n:''},
+  {d:'2026-06-08',who:'yb',cat:'bagrut',t:'בגרות – אמנות (בוחן חיצוני)',n:''},
+  {d:'2026-06-09',who:'yb',cat:'bagrut',t:'בגרות – פיזיקה מעבדה',n:''},
+  {d:'2026-06-11',who:'yb',cat:'bagrut',t:'בגרות פנימית – סוציולוגיה',n:''},
+  {d:'2026-06-11',who:'yb',cat:'bagrut',t:'בגרות פנימית – חקי',n:''},
+  {d:'2026-06-11',who:'yb',cat:'bagrut',t:'בגרות פנימית – תנך (יב4 יב5)',n:''},
+  {d:'2026-06-15',who:'yb',cat:'bagrut',t:'בגרות – פיזיקה',n:'יא׳ ויב׳'},
+  {d:'2026-06-22',who:'yb',cat:'bagrut',t:'בגרות – גיאוגרפיה',n:''},
+  {d:'2026-06-30',who:'yb',cat:'bagrut',t:'מועד ב׳ – אנגלית',n:'יא׳ ויב׳'},
+  {d:'2026-05-04',who:'yb',cat:'matok',t:'מתכונת – מתמטיקה (שיעור 3-7)',n:''},
+  {d:'2026-05-19',who:'yb',cat:'matok',t:'מתכונת – מדעי הים',n:''},
+  {d:'2026-05-25',who:'yb',cat:'matok',t:'מתכונת – ביולוגיה חקי',n:''},
+  {d:'2026-05-25',who:'yb',cat:'matok',t:'מתכונת – גיאוגרפיה (שיעור 1-3)',n:''},
+  {d:'2026-05-25',who:'yb',cat:'matok',t:'מתכונת – ביולוגיה',n:''},
+  {d:'2026-05-28',who:'yb',cat:'matok',t:'מתכונת – חקלאות חקי',n:''},
+  {d:'2026-06-03',who:'yb',cat:'matok',t:'מתכונת – מוסיקה',n:''},
+  {d:'2026-06-03',who:'yb',cat:'matok',t:'מתכונת – ביולוגיה (2)',n:''},
+  {d:'2026-06-03',who:'yb',cat:'matok',t:'מתכונת – ביולוגיה חקי (2)',n:''},
+  {d:'2026-06-08',who:'yb',cat:'matok',t:'מתכונת – גיאוגרפיה',n:''},
+  {d:'2026-06-08',who:'yb',cat:'matok',t:'מתכונת – מוסיקה (2)',n:''},
+  {d:'2026-06-14',who:'yb',cat:'matok',t:'מתכונת – גיאוגרפיה',n:''},
+  {d:'2026-04-30',who:'yb',cat:'event',t:'הפלגת חופים (סל ב׳)',n:'30.4–2.5'},
+  {d:'2026-05-06',who:'yb',cat:'event',t:'אזכרה לעמית רצאבי – 16:30 הרצליה',n:''},
+  {d:'2026-05-07',who:'yb',cat:'event',t:'מסע בוגר (ערב)',n:''},
+  {d:'2026-05-10',who:'yb',cat:'event',t:'פתיחת תערוכת אמנות – 18:00',n:''},
+  {d:'2026-05-11',who:'yb',cat:'event',t:'יום למידה – מתמטיקה',n:''},
+  {d:'2026-05-14',who:'yb',cat:'event',t:'ריצת 3 ק"מ – בגרות (חנג)',n:'שיעורים 1-3'},
+  {d:'2026-05-16',who:'yb',cat:'event',t:'ערב עבודות גמר חקי',n:'10 תלמידים'},
+  {d:'2026-05-17',who:'yb',cat:'event',t:'בימת שיתוף – פסיכולוגיה',n:'18:00'},
+  {d:'2026-05-17',who:'yb',cat:'event',t:'סיור לימודי לאילת – חקי',n:'17–19.5'},
+  {d:'2026-05-17',who:'yb',cat:'event',t:'הכנות לטסטים ימאות',n:''},
+  {d:'2026-05-19',who:'yb',cat:'event',t:'בימת שיתוף – עולם הערבים (ערב)',n:''},
+  {d:'2026-05-24',who:'yb',cat:'event',t:'הגנה על עבודות חקר – פסיכולוגיה',n:''},
+  {d:'2026-05-25',who:'yb',cat:'event',t:'קורס מדריכים חנג – מבחן גמר',n:'8:30-11:00'},
+  {d:'2026-05-26',who:'yb',cat:'event',t:'טקס חלוקת בגרות חברתית',n:'19:00'},
+  {d:'2026-05-27',who:'yb',cat:'event',t:'בימת שיתוף – תנך (יב2+יב6)',n:''},
+  {d:'2026-05-28',who:'yb',cat:'event',t:'יום שיא מחשבת ישראל',n:'שיעור 1-4'},
+  {d:'2026-05-29',who:'yb',cat:'event',t:'שבת פרידה יב׳',n:'29–30.5'},
+  {d:'2026-05-30',who:'yb',cat:'event',t:'ביאנלה יב׳',n:''},
+  {d:'2026-05-31',who:'yb',cat:'event',t:'ימאות טסטים',n:'יב2 יב4 יב5 יב6'},
+  {d:'2026-05-31',who:'yb',cat:'event',t:'יום למידה – תנך',n:''},
+  {d:'2026-06-01',who:'yb',cat:'event',t:'ימאות טסטים',n:''},
+  {d:'2026-06-02',who:'yb',cat:'event',t:'ימאות טסטים',n:''},
+  {d:'2026-06-02',who:'yb',cat:'event',t:'יום מגמה חקי',n:'10:00-14:00'},
+  {d:'2026-06-03',who:'yb',cat:'event',t:'סל חנג – סיום (בוקר)',n:''},
+  {d:'2026-06-03',who:'yb',cat:'event',t:'ימאות טסטים',n:''},
+  {d:'2026-06-04',who:'yb',cat:'event',t:'ניהול עסקי – בוחן חיצוני',n:''},
+  {d:'2026-06-04',who:'yb',cat:'event',t:'טקס סיום י״ב בית ספר',n:''},
+  {d:'2026-06-04',who:'yb',cat:'event',t:'מסיבת סיום שנה יב׳',n:''},
+  {d:'2026-06-06',who:'yb',cat:'event',t:'נשף יב׳',n:'ערב'},
+  {d:'2026-06-07',who:'yb',cat:'event',t:'ימאות טסטים',n:''},
+  {d:'2026-06-08',who:'yb',cat:'event',t:'ימאות טסטים',n:''},
+  {d:'2026-06-08',who:'yb',cat:'event',t:'בימת שיתוף – חנג (18:00)',n:''},
+  {d:'2026-06-10',who:'yb',cat:'event',t:'תקשורת – בוחן חיצוני בזום',n:''},
+  {d:'2026-06-11',who:'yb',cat:'event',t:'מבחן בספרות – תלמידים בודדים',n:''},
+  {d:'2026-06-15',who:'yb',cat:'event',t:'טיול סוף יב׳ (סחנה)',n:''},
+  {d:'2026-06-15',who:'yb',cat:'event',t:'חזרות לערב מוסיקה',n:''},
+  {d:'2026-06-16',who:'yb',cat:'event',t:'ערב מוסיקה',n:''},
+  {d:'2026-06-17',who:'yb',cat:'event',t:'טקס סיום חניכי יב׳ פנימייה',n:''},
+  {d:'2026-06-22',who:'yb',cat:'event',t:'בוחן חיצוני – אפליקציות',n:''},
+];
+const MONTHS = [{y:2026,m:5,label:'מאי 2026'},{y:2026,m:6,label:'יוני 2026'}];
+const DOW_SH = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const DOW_FL = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+let monthIdx=0, curView='grid', curLayer='both';
+function dStr(y,m,d){return`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;}
+function getEvs(ds){return ALL.filter(e=>e.d===ds);}
+function filterByLayer(evs){
+  if(curLayer==='ya') return evs.filter(e=>e.who==='ya'||e.who==='both'||e.who==='pen');
+  if(curLayer==='yb') return evs.filter(e=>e.who==='yb'||e.who==='both'||e.who==='pen');
+  return evs;
+}
+function pillHtml(ev){
+  const safe=s=>(s||'').replace(/'/g,"\\'");
+  return `<div class="pill ${ev.cat}" onclick="showTT('${safe(ev.t)}','${safe(ev.n)}')">`
+    +`<span class="pill-dot" style="background:var(--c-${ev.cat})"></span>`
+    +`<span>${ev.t}</span></div>`;
+}
+function buildGrid(){
+  const wrap=document.getElementById('gridWrap');
+  wrap.innerHTML='';
+  const {y,m,label}=MONTHS[monthIdx];
+  document.getElementById('monthLabel').textContent=label;
+  const today=new Date();
+  const daysInMonth=new Date(y,m,0).getDate();
+  const isBoth=curLayer==='both';
+  const ghRow=document.createElement('div');
+  ghRow.className=isBoth?'grid-headers-both':'grid-headers-single';
+  if(isBoth){
+    ghRow.innerHTML=`<div></div>
+      <div class="lane-group-head ya">שכבת יא׳ — מפרש</div>
+      <div class="lane-group-head yb">שכבת יב׳ — אלמוג</div>`;
+  } else {
+    const cls=curLayer; const lbl=curLayer==='ya'?'שכבת יא׳ — מפרש':'שכבת יב׳ — אלמוג';
+    ghRow.innerHTML=`<div></div><div class="lane-group-head ${cls}">${lbl}</div>`;
+  }
+  wrap.appendChild(ghRow);
+  const shRow=document.createElement('div');
+  shRow.className=isBoth?'sub-row-both':'sub-row-single';
+  const subHtml='<div class="sub-head bagrut">בגרויות</div><div class="sub-head matok">מתכונות</div><div class="sub-head event">אירועים</div>';
+  shRow.innerHTML=`<div></div>${subHtml}${isBoth?subHtml:''}`;
+  wrap.appendChild(shRow);
+  for(let day=1;day<=daysInMonth;day++){
+    const ds=dStr(y,m,day);
+    const allEvs=getEvs(ds);
+    const filtered=filterByLayer(allEvs);
+    const dow=new Date(y,m-1,day).getDay();
+    const isToday=(today.getFullYear()===y&&today.getMonth()===m-1&&today.getDate()===day);
+    const isHday=filtered.some(e=>e.cat==='holiday');
+    const row=document.createElement('div');
+    row.className=isBoth?'day-row-both':'day-row-single';
+    const dnc=document.createElement('div');
+    dnc.className=`day-num-cell${isToday?' today':''}${dow===6?' shabbat':''}`;
+    dnc.innerHTML=`<div class="day-num">${day}</div><div class="day-dow">${DOW_SH[dow]}</div>`;
+    row.appendChild(dnc);
+    function makeLaneCell(evList, colCls){
+      const cell=document.createElement('div');
+      cell.className=`lane-cell ${colCls}${evList.length===0?' empty':''}${isHday?' hday':''}`;
+      evList.forEach(ev=>{ cell.innerHTML+=pillHtml(ev); });
+      return cell;
+    }
+    if(isBoth){
+      const yaBag=filtered.filter(e=>(e.who==='ya')&&e.cat==='bagrut');
+      const yaMat=filtered.filter(e=>e.who==='ya'&&e.cat==='matok');
+      const yaEvt=filtered.filter(e=>(e.who==='ya'||e.who==='pen'||e.who==='both')&&(e.cat==='event'||e.cat==='holiday'));
+      const ybBag=filtered.filter(e=>(e.who==='yb')&&e.cat==='bagrut');
+      const ybMat=filtered.filter(e=>e.who==='yb'&&e.cat==='matok');
+      const ybEvt=filtered.filter(e=>(e.who==='yb'||e.who==='pen'||e.who==='both')&&(e.cat==='event'||e.cat==='holiday'));
+      [yaBag,yaMat,yaEvt,ybBag,ybMat,ybEvt].forEach((list,i)=>{
+        row.appendChild(makeLaneCell(list,i<3?'ya-col':'yb-col'));
+      });
+    } else {
+      const colCls=curLayer+'-col';
+      const bag=filtered.filter(e=>e.cat==='bagrut');
+      const mat=filtered.filter(e=>e.cat==='matok');
+      const evt=filtered.filter(e=>e.cat==='event'||e.cat==='holiday');
+      [bag,mat,evt].forEach(list=>row.appendChild(makeLaneCell(list,colCls)));
+    }
+    wrap.appendChild(row);
+  }
+}
+function buildList(){
+  const wrap=document.getElementById('listWrap');
+  wrap.innerHTML='';
+  const {y,m,label}=MONTHS[monthIdx];
+  document.getElementById('monthLabel').textContent=label;
+  const daysInMonth=new Date(y,m,0).getDate();
+  const sec=document.createElement('div');
+  sec.className='list-month';
+  const hdr=document.createElement('div');
+  hdr.className='list-month-hdr';
+  hdr.textContent=label;
+  sec.appendChild(hdr);
+  for(let day=1;day<=daysInMonth;day++){
+    const ds=dStr(y,m,day);
+    const allEvs=filterByLayer(getEvs(ds));
+    if(!allEvs.length) continue;
+    const dow=new Date(y,m-1,day).getDay();
+    const dayDiv=document.createElement('div');
+    dayDiv.className='list-day';
+    dayDiv.innerHTML=`<div class="list-day-hdr">
+      <span class="list-day-num">${day}/${m} (${DOW_FL[dow]})</span>
+      <span class="list-day-line"></span></div>`;
+    const stacked=document.createElement('div');
+    stacked.className='list-stacked';
+    function makeBlock(evList, lbl, cls){
+      if(!evList.length) return;
+      const b=document.createElement('div');
+      b.className='list-lane-block';
+      let h=`<div class="list-lane-hdr ${cls}">${lbl}</div><div class="list-lane-items">`;
+      evList.forEach(ev=>{
+        const catLbl={bagrut:'בגרות',matok:'מתכונת',event:'אירוע',pen:'פנימייה',holiday:'חג'}[ev.cat]||'';
+        const safe=s=>(s||'').replace(/'/g,"\\'");
+        h+=`<div class="list-pill ${ev.cat}" onclick="showTT('${safe(ev.t)}','${safe(ev.n)}')">
+          <span class="cat">[${catLbl}]</span>${ev.t}
+          ${ev.n?`<span class="note">${ev.n}</span>`:''}
+        </div>`;
+      });
+      h+='</div>';
+      b.innerHTML=h;
+      stacked.appendChild(b);
+    }
+    const shared=allEvs.filter(e=>e.who==='both'||e.who==='pen'||(e.cat==='holiday'));
+    const ya=allEvs.filter(e=>e.who==='ya');
+    const yb=allEvs.filter(e=>e.who==='yb');
+    if(curLayer==='both'){
+      makeBlock(shared,'משותף / פנימייה / חג','both');
+      makeBlock(ya,'שכבת יא׳','ya');
+      makeBlock(yb,'שכבת יב׳','yb');
+    } else if(curLayer==='ya'){
+      makeBlock([...shared,...ya],'שכבת יא׳','ya');
+    } else {
+      makeBlock([...shared,...yb],'שכבת יב׳','yb');
+    }
+    dayDiv.appendChild(stacked);
+    sec.appendChild(dayDiv);
+  }
+  wrap.appendChild(sec);
+}
+function setView(v,btn){
+  curView=v;
+  document.querySelectorAll('.ctrl-group:last-child .vbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  render();
+}
+function setLayer(l,btn){
+  curLayer=l;
+  document.querySelectorAll('.ctrl-group:first-child .vbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function prevMonth(){ if(monthIdx>0){monthIdx--;render();} }
+function nextMonth(){ if(monthIdx<MONTHS.length-1){monthIdx++;render();} }
+function render(){ if(curView==='grid') buildGrid(); else buildList(); }
+function showTT(t,n){
+  document.getElementById('ttTitle').textContent=t;
+  document.getElementById('ttBody').textContent=n||'אין פרטים נוספים';
+  document.getElementById('ttOverlay').classList.add('open');
+}
+function closeTT(){ document.getElementById('ttOverlay').classList.remove('open'); }
+render();
+</script>
+</body>
+</html>
