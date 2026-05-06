@@ -52,13 +52,15 @@ body { font-family:'Heebo',sans-serif; background:var(--bg); color:var(--text); 
 .view { display:none; }
 .view.active { display:block; }
 .cal-wrap { padding:14px; max-width:1400px; margin:0 auto; }
-.grid-headers-both { display:grid; grid-template-columns:52px 1fr 1fr; gap:6px; margin-bottom:3px; }
+.grid-headers-both { display:grid; grid-template-columns:52px 1fr 1fr 1fr; gap:6px; margin-bottom:3px; }
+.grid-headers-merged { display:grid; grid-template-columns:52px 1fr 1fr 1fr; gap:6px; margin-bottom:3px; }
 .grid-headers-single { display:grid; grid-template-columns:52px 1fr; gap:6px; margin-bottom:3px; }
 .lane-group-head { border-radius:var(--r) var(--r) 0 0; padding:9px 12px;
   font-size:13px; font-weight:700; text-align:center; color:#fff; }
 .lane-group-head.ya { background:var(--ya); }
 .lane-group-head.yb { background:var(--yb); }
 .sub-row-both { display:grid; grid-template-columns:52px repeat(3,1fr) repeat(3,1fr); gap:4px; margin-bottom:2px; }
+.sub-row-merged { display:grid; grid-template-columns:52px repeat(3,1fr); gap:4px; margin-bottom:2px; }
 .sub-row-single { display:grid; grid-template-columns:52px repeat(3,1fr); gap:4px; margin-bottom:2px; }
 .sub-head { font-size:10px; font-weight:700; text-align:center; padding:4px;
   border-radius:4px 4px 0 0; letter-spacing:.03em; text-transform:uppercase; }
@@ -66,6 +68,7 @@ body { font-family:'Heebo',sans-serif; background:var(--bg); color:var(--text); 
 .sub-head.matok { background:rgba(139,105,20,.1); color:var(--c-matok); }
 .sub-head.event { background:rgba(109,58,156,.1); color:var(--c-event); }
 .day-row-both { display:grid; grid-template-columns:52px repeat(3,1fr) repeat(3,1fr); gap:4px; margin-bottom:4px; min-height:64px; }
+.day-row-merged { display:grid; grid-template-columns:52px repeat(3,1fr); gap:4px; margin-bottom:4px; min-height:64px; }
 .day-row-single { display:grid; grid-template-columns:52px repeat(3,1fr); gap:4px; margin-bottom:4px; min-height:64px; }
 .day-num-cell { display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
   padding-top:7px; gap:2px; }
@@ -78,6 +81,13 @@ body { font-family:'Heebo',sans-serif; background:var(--bg); color:var(--text); 
   border-radius:6px; padding:4px 5px; min-height:64px; display:flex; flex-direction:column; gap:3px; }
 .lane-cell.ya-col { border-top:2px solid var(--ya-border); }
 .lane-cell.yb-col { border-top:2px solid var(--yb-border); }
+.lane-cell.merged-col { border-top:2px solid #999; }
+.layer-badge { font-size:9px; font-weight:700; padding:1px 4px; border-radius:3px;
+  flex-shrink:0; line-height:1.3; letter-spacing:.02em; }
+.ya-badge { background:var(--ya); color:#fff; }
+.yb-badge { background:var(--yb); color:#fff; }
+.both-badge { background:linear-gradient(90deg,var(--ya) 50%,var(--yb) 50%); color:#fff; }
+.pen-badge { background:var(--c-pen); color:#fff; }
 .lane-cell.empty { background:var(--surface2); }
 .lane-cell.hday { background:#fff9f6; }
 .pill { font-size:10px; font-weight:600; padding:2px 5px; border-radius:4px;
@@ -348,10 +358,18 @@ function filterByLayer(evs){
   if(curLayer==='yb') return evs.filter(e=>e.who==='yb'||e.who==='both'||e.who==='pen');
   return evs;
 }
-function pillHtml(ev){
+function pillHtml(ev, showLayerBadge){
   const safe=s=>(s||'').replace(/'/g,"\\'");
+  let layerBadge='';
+  if(showLayerBadge){
+    if(ev.who==='ya') layerBadge='<span class="layer-badge ya-badge">יא</span>';
+    else if(ev.who==='yb') layerBadge='<span class="layer-badge yb-badge">יב</span>';
+    else if(ev.who==='both') layerBadge='<span class="layer-badge both-badge">יא+יב</span>';
+    else if(ev.who==='pen') layerBadge='<span class="layer-badge pen-badge">פנ׳</span>';
+  }
   return `<div class="pill ${ev.cat}" onclick="showTT('${safe(ev.t)}','${safe(ev.n)}')">`
     +`<span class="pill-dot" style="background:var(--c-${ev.cat})"></span>`
+    +layerBadge
     +`<span>${ev.t}</span></div>`;
 }
 function buildGrid(){
@@ -363,20 +381,19 @@ function buildGrid(){
   const daysInMonth=new Date(y,m,0).getDate();
   const isBoth=curLayer==='both';
   const ghRow=document.createElement('div');
-  ghRow.className=isBoth?'grid-headers-both':'grid-headers-single';
+  ghRow.className=isBoth?'grid-headers-merged':'grid-headers-single';
   if(isBoth){
     ghRow.innerHTML=`<div></div>
-      <div class="lane-group-head ya">שכבת יא׳ — מפרש</div>
-      <div class="lane-group-head yb">שכבת יב׳ — אלמוג</div>`;
+      <div class="lane-group-head" style="background:linear-gradient(90deg,var(--ya),var(--yb));color:#fff;font-weight:700;">יומן מאוחד — יא׳ + יב׳</div>`;
   } else {
     const cls=curLayer; const lbl=curLayer==='ya'?'שכבת יא׳ — מפרש':'שכבת יב׳ — אלמוג';
     ghRow.innerHTML=`<div></div><div class="lane-group-head ${cls}">${lbl}</div>`;
   }
   wrap.appendChild(ghRow);
   const shRow=document.createElement('div');
-  shRow.className=isBoth?'sub-row-both':'sub-row-single';
+  shRow.className=isBoth?'sub-row-merged':'sub-row-single';
   const subHtml='<div class="sub-head bagrut">בגרויות</div><div class="sub-head matok">מתכונות</div><div class="sub-head event">אירועים</div>';
-  shRow.innerHTML=`<div></div>${subHtml}${isBoth?subHtml:''}`;
+  shRow.innerHTML=`<div></div>${subHtml}`;
   wrap.appendChild(shRow);
   for(let day=1;day<=daysInMonth;day++){
     const ds=dStr(y,m,day);
@@ -386,33 +403,34 @@ function buildGrid(){
     const isToday=(today.getFullYear()===y&&today.getMonth()===m-1&&today.getDate()===day);
     const isHday=filtered.some(e=>e.cat==='holiday');
     const row=document.createElement('div');
-    row.className=isBoth?'day-row-both':'day-row-single';
+    row.className=isBoth?'day-row-merged':'day-row-single';
     const dnc=document.createElement('div');
     dnc.className=`day-num-cell${isToday?' today':''}${dow===6?' shabbat':''}`;
     dnc.innerHTML=`<div class="day-num">${day}</div><div class="day-dow">${DOW_SH[dow]}</div>`;
     row.appendChild(dnc);
-    function makeLaneCell(evList, colCls){
+    function makeLaneCell(evList, colCls, showLayerBadge){
       const cell=document.createElement('div');
       cell.className=`lane-cell ${colCls}${evList.length===0?' empty':''}${isHday?' hday':''}`;
-      evList.forEach(ev=>{ cell.innerHTML+=pillHtml(ev); });
+      // מיון: יא לפני יב, ובכל קבוצה - לפי הסדר המקורי
+      const sorted=[...evList].sort((a,b)=>{
+        const order={ya:1,yb:2,both:0,pen:0};
+        return (order[a.who]||3)-(order[b.who]||3);
+      });
+      sorted.forEach(ev=>{ cell.innerHTML+=pillHtml(ev,showLayerBadge); });
       return cell;
     }
     if(isBoth){
-      const yaBag=filtered.filter(e=>(e.who==='ya')&&e.cat==='bagrut');
-      const yaMat=filtered.filter(e=>e.who==='ya'&&e.cat==='matok');
-      const yaEvt=filtered.filter(e=>(e.who==='ya'||e.who==='pen'||e.who==='both')&&(e.cat==='event'||e.cat==='holiday'));
-      const ybBag=filtered.filter(e=>(e.who==='yb')&&e.cat==='bagrut');
-      const ybMat=filtered.filter(e=>e.who==='yb'&&e.cat==='matok');
-      const ybEvt=filtered.filter(e=>(e.who==='yb'||e.who==='pen'||e.who==='both')&&(e.cat==='event'||e.cat==='holiday'));
-      [yaBag,yaMat,yaEvt,ybBag,ybMat,ybEvt].forEach((list,i)=>{
-        row.appendChild(makeLaneCell(list,i<3?'ya-col':'yb-col'));
-      });
+      // יומן מאוחד - 3 עמודות, כל עמודה מערבת אירועים מיא ויב
+      const bag=filtered.filter(e=>e.cat==='bagrut');
+      const mat=filtered.filter(e=>e.cat==='matok');
+      const evt=filtered.filter(e=>e.cat==='event'||e.cat==='holiday');
+      [bag,mat,evt].forEach(list=>row.appendChild(makeLaneCell(list,'merged-col',true)));
     } else {
       const colCls=curLayer+'-col';
       const bag=filtered.filter(e=>e.cat==='bagrut');
       const mat=filtered.filter(e=>e.cat==='matok');
       const evt=filtered.filter(e=>e.cat==='event'||e.cat==='holiday');
-      [bag,mat,evt].forEach(list=>row.appendChild(makeLaneCell(list,colCls)));
+      [bag,mat,evt].forEach(list=>row.appendChild(makeLaneCell(list,colCls,false)));
     }
     wrap.appendChild(row);
   }
